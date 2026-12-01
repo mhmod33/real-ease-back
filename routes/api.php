@@ -33,6 +33,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Order management and order statistics.
     Route::middleware('role:admin')->group(function () {
+        Route::get('/orders/recent', [OrderController::class, 'recent']);
         Route::delete('/orders/delete-multiple', [OrderController::class, 'deleteMultipleOrders']);
         Route::patch('/orders/change-status-multiple', [OrderController::class, 'changeStatusMultipleOrders']);
         Route::get('/orders/total-clients', [OrderController::class, 'getTotalClients']);

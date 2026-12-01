@@ -34,6 +34,19 @@ class OrderController extends Controller
         ],200);
     }
 
+    public function recent()
+    {
+        $orders = Order::with(['property', 'user', 'owner'])
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return response()->json([
+            'message' => 'Recent orders retrieved successfully',
+            'data' => OrderResource::collection($orders),
+        ], 200);
+    }
+
     /**
      * Store a newly created resource in storage.
      */
