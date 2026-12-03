@@ -71,7 +71,7 @@ class PropertyController extends Controller
             $validated['user_id']=$request->user_id;
         }
         else{
-            $validated['user_id']=$current_user;
+            $validated['user_id']=$current_user->id;
         }
         $property=Property::create( $validated);
 
