@@ -33,7 +33,7 @@ class UpdatePropertyRequest extends FormRequest
             'longitude'=>'nullable|numeric|between:-180,180',
             'type'=>'string|in:apartment,house,condo,land,commercial,other',
             'contract_type'=>'string|in:sale,rent',
-            'status'=>'string|in:available, sold, pending, rented',
+            'status'=>'string|in:available,sold,pending,rented',
             'image'=>'string|nullable',
             'images'=>'array|nullable',
             'user_id'=>'nullable|exists:users,id'
